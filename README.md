@@ -51,6 +51,12 @@ ORDER BY animal_type, age_bracket;
 * **Seasonal Trends:** Dog adoptions peaked in **August**, while cat adoptions peaked in **December**.
 
 ### 4. Interactive Dashboard (Tableau Public)
+### 4. Interactive Dashboard (Tableau Public)
+
+![Austin Animal Center Dashboard](dashboard.png)
+
+👉 **[Click Here to Explore the Live Interactive Dashboard on Tableau Public](PASTE_YOUR_TABLEAU_PUBLIC_LINK_HERE)**
+
 👉 **[View the Interactive Tableau Dashboard Here](https://public.tableau.com/app/profile/catherine.kre8313/vizzes)**
 
 ### 5. Top 3 Actionable Recommendations
