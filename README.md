@@ -21,6 +21,33 @@ Welcome! I am an educator transitioning into data analytics, combining strong st
 * **Overall Placement:** **42.31%** of animals were adopted and **30.03%** were transferred to partner organizations (**72.34%** combined positive placement).
 * **Species Differences:** Dogs were primarily adopted (**45.32%**) or returned to owners, whereas cats relied heavily on partner transfers (**45.28%**) slightly ahead of adoptions (**43.27%**).
 * **Age Impact:** Adoption rates declined steadily with age across both species, peaking with babies under 1 year and dropping sharpest among senior animals (8+ years).
+* **2. Adoption Rates by Age Bracket (CTE & CASE Logic)**
+```sql
+WITH age_groups AS (
+  SELECT 
+    animal_type,
+    outcome_type,
+    CASE 
+      WHEN age_upon_outcome LIKE '%day%' OR age_upon_outcome LIKE '%week%' OR age_upon_outcome LIKE '%month%' THEN '1. Baby (Under 1 Year)'
+      WHEN age_upon_outcome IN ('1 year', '2 years', '3 years') THEN '2. Young Adult (1-3 Years)'
+      WHEN age_upon_outcome IN ('4 years', '5 years', '6 years', '7 years') THEN '3. Adult (4-7 Years)'
+      WHEN age_upon_outcome LIKE '%year%' THEN '4. Senior (8+ Years)'
+      ELSE '5. Unknown'
+    END AS age_bracket
+  FROM `animal_shelter.outcomes`
+  WHERE animal_type IN ('Dog', 'Cat')
+    AND outcome_type IS NOT NULL
+)
+SELECT 
+  animal_type,
+  age_bracket,
+  COUNT(*) AS total_animals,
+  COUNTIF(outcome_type = 'Adoption') AS adopted_count,
+  ROUND(COUNTIF(outcome_type = 'Adoption') * 100.0 / COUNT(*), 2) AS adoption_rate_pct
+FROM age_groups
+GROUP BY animal_type, age_bracket
+ORDER BY animal_type, age_bracket;
+```
 * **Seasonal Trends:** Dog adoptions peaked in **August**, while cat adoptions peaked in **December**.
 
 ### 4. Interactive Dashboard (Tableau Public)
