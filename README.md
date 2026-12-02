@@ -1,4 +1,4 @@
-# Catherine Kre — Data Analytics Portfolio
+# Catherine Kré — Data Analytics Portfolio
 
 Welcome! I am an educator transitioning into data analytics, combining strong stakeholder communication with hands-on skills in **SQL (BigQuery), Excel/Google Sheets, and Tableau**.
 
